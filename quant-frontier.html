@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>量化选型图：体积 × 跑分 | 模型站</title>
+<meta content="把量化模型的 GGUF 文件体积和公开跑分放在一张图上：相对 BF16 保留率总览、同口径分面对比、显存档位参考。数据来自各发布方自测，不虚构可比性。" name="description"/>
+<link href="https://models.specul.com/quant-frontier.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="量化选型图：体积 × 跑分 | 模型站" property="og:site_name"/>
+<meta content="https://models.specul.com/quant-frontier.html" property="og:url"/>
+<meta content="量化选型图：体积 × 跑分 | 模型站" property="og:title"/>
+<meta content="把量化模型的 GGUF 文件体积和公开跑分放在一张图上：相对 BF16 保留率总览、同口径分面对比、显存档位参考。数据来自各发布方自测，不虚构可比性。" property="og:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script src="brand.js?v=37d1072be69b"></script>
+<link href="brand.css?v=37d1072be69b" rel="stylesheet"/>
+<link href="site.css" rel="stylesheet"/>
+<link href="https://models.specul.com/en/quant-frontier.html" hreflang="en" rel="alternate"/><link href="https://models.specul.com/quant-frontier.html" hreflang="zh-CN" rel="alternate"/><link href="https://models.specul.com/quant-frontier.html" hreflang="x-default" rel="alternate"/></head><body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a aria-current="page" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<header class="site-hero">
+<h1>量化选型图</h1>
+<p class="site-hero-deck">横轴文件体积，纵轴跑分：在同一把尺子里挑量化版</p>
+</header>
+<div class="qf-wrap">
+<style>
+.qf-wrap{max-width:var(--container);margin:0 auto;padding:0 0 var(--section-pad)}
+.qf-hd{margin:0 0 1.4em}
+.qf-hd h1{font-size:var(--display-sub);margin:0 0 .25em;line-height:1.12}
+.qf-hd .qf-deck{color:var(--ink-dim);margin:0;max-width:62ch;font-size:1.04em}
+.qf-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.15em 1.2em;margin:0 0 1.3em}
+.qf-card h2{font-size:1.35em;margin:0 0 .15em}
+.qf-card .qf-sub{color:var(--ink-dim);font-size:.93em;margin:0 0 .9em}
+.qf-ctrl{display:flex;flex-wrap:wrap;gap:.55em;align-items:center;margin:0 0 .9em}
+.qf-ctrl>span{font-size:.9em;color:var(--ink-dim)}
+.qf-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.38em .85em;font:inherit;font-size:.9em;cursor:pointer;line-height:1.2}
+.qf-btn:hover{border-color:var(--brand)}
+.qf-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-on)}
+.qf-plot{width:100%;height:auto;display:block;overflow:visible}
+.qf-plot text{font-family:inherit;fill:var(--ink-dim);font-size:11px}
+.qf-plot .ax{fill:var(--ink-dim)}
+.qf-plot .lbl{fill:var(--ink);font-size:11px}
+.qf-plot .gl{stroke:var(--line);stroke-width:1}
+.qf-plot .vline{stroke:var(--cat-amber-ink);stroke-width:1;stroke-dasharray:4 4;opacity:.5}
+.qf-plot .vlab{fill:var(--cat-amber-ink);font-size:10px}
+.qf-plot .fr{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:5 4;fill:none;opacity:.85}
+.qf-plot .pt{stroke:var(--panel);stroke-width:1.5}
+.qf-legend{display:flex;flex-wrap:wrap;gap:.5em 1.1em;margin:.8em 0 0;font-size:.86em;color:var(--ink-dim)}
+.qf-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.35em;vertical-align:-1px}
+.qf-note{font-size:.86em;color:var(--ink-dim);margin:.9em 0 0;line-height:1.6;border-left:2px solid var(--line);padding-left:.9em}
+.qf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1em}
+.qf-facet h3{font-size:1.05em;margin:0 0 .1em}
+.qf-facet .fm{color:var(--ink-dim);font-size:.84em;margin:0 0 .6em}
+.qf-tblwrap{overflow-x:auto}
+table.qf-tbl{border-collapse:collapse;width:100%;font-size:.9em}
+.qf-tbl th,.qf-tbl td{border-bottom:1px solid var(--line);padding:.55em .6em;text-align:left;vertical-align:top}
+.qf-tbl th{color:var(--ink-dim);font-weight:600;white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+.qf-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.qf-tbl a{color:var(--brand)}
+.qf-tag{display:inline-block;font-size:.76em;padding:.1em .45em;border-radius:6px;border:1px solid var(--line)}
+.qf-tag.pri{border-color:var(--cat-teal-ink);color:var(--cat-teal-ink)}
+.qf-tag.sec{border-color:var(--cat-amber-ink);color:var(--cat-amber-ink)}
+.qf-sectitle{font-size:1.5em;margin:1.8em 0 .2em}
+.qf-src{color:var(--ink-dim);font-size:.82em}
+.qf-badge{font-size:.8em;color:var(--ink-dim)}
+@media(max-width:600px){.qf-card{padding:1em .9em}}
+</style>
+<section class="qf-card">
+<h2>总览：相对 BF16 的保留率</h2>
+<p class="qf-sub">不同口径只做粗略同图；精确比较看下方分面</p>
+<div class="qf-ctrl">
+<span>显存档位参考线：</span>
+<button class="qf-btn vbtn" data-v="0" aria-pressed="true">全部</button>
+<button class="qf-btn vbtn" data-v="8" aria-pressed="false">8 GB</button>
+<button class="qf-btn vbtn" data-v="12" aria-pressed="false">12 GB</button>
+<button class="qf-btn vbtn" data-v="16" aria-pressed="false">16 GB</button>
+<button class="qf-btn vbtn" data-v="24" aria-pressed="false">24 GB</button>
+</div>
+<div id="qf-overview"><svg class="qf-plot" viewBox="0 0 900 380" role="img" aria-label="overview scatter"><line class="gl" x1="52" y1="338" x2="882" y2="338"/><text class="ax" x="44" y="341.5" text-anchor="end">70</text><line class="gl" x1="52" y1="284.3333333333333" x2="882" y2="284.3333333333333"/><text class="ax" x="44" y="287.8333333333333" text-anchor="end">80</text><line class="gl" x1="52" y1="230.66666666666669" x2="882" y2="230.66666666666669"/><text class="ax" x="44" y="234.16666666666669" text-anchor="end">90</text><line class="gl" x1="52" y1="177" x2="882" y2="177"/><text class="ax" x="44" y="180.5" text-anchor="end">100</text><line class="gl" x1="52" y1="123.33333333333334" x2="882" y2="123.33333333333334"/><text class="ax" x="44" y="126.83333333333334" text-anchor="end">110</text><line class="gl" x1="52" y1="69.66666666666663" x2="882" y2="69.66666666666663"/><text class="ax" x="44" y="73.16666666666663" text-anchor="end">120</text><line class="gl" x1="52" y1="16" x2="882" y2="16"/><text class="ax" x="44" y="19.5" text-anchor="end">130</text><line class="gl" x1="52" y1="16" x2="52" y2="338"/><text class="ax" x="52" y="354" text-anchor="middle">0</text><line class="gl" x1="190.33333333333331" y1="16" x2="190.33333333333331" y2="338"/><text class="ax" x="190.33333333333331" y="354" text-anchor="middle">4</text><line class="gl" x1="328.66666666666663" y1="16" x2="328.66666666666663" y2="338"/><text class="ax" x="328.66666666666663" y="354" text-anchor="middle">8</text><line class="gl" x1="467" y1="16" x2="467" y2="338"/><text class="ax" x="467" y="354" text-anchor="middle">12</text><line class="gl" x1="605.3333333333333" y1="16" x2="605.3333333333333" y2="338"/><text class="ax" x="605.3333333333333" y="354" text-anchor="middle">16</text><line class="gl" x1="743.6666666666667" y1="16" x2="743.6666666666667" y2="338"/><text class="ax" x="743.6666666666667" y="354" text-anchor="middle">20</text><line class="gl" x1="882" y1="16" x2="882" y2="338"/><text class="ax" x="882" y="354" text-anchor="middle">24</text><line x1="52" y1="177" x2="882" y2="177" stroke="var(--brand)" stroke-width="1" opacity=".35"/><text class="lbl" x="882" y="172" text-anchor="end">100%</text><circle class="pt" cx="390.6" cy="177.0" r="5" fill="#8b7cf8"><title>Qwen3.5-9B Q8_0 · 9.79GB · 100%</title></circle><circle class="pt" cx="255.0" cy="167.9" r="5" fill="#8b7cf8"><title>Qwen3.5-9B Q4_K_M · 5.87GB · 101.7%</title></circle><circle class="pt" cx="233.2" cy="170.0" r="5" fill="#8b7cf8"><title>Qwen3.5-9B UD-Q3_K_XL · 5.24GB · 101.3%</title></circle><circle class="pt" cx="228.4" cy="174.9" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 4.4bits · 5.1GB · 100.4%</title></circle><circle class="pt" cx="219.0" cy="188.8" r="5" fill="#8b7cf8"><title>Qwen3.5-9B Q3_K_M · 4.83GB · 97.8%</title></circle><circle class="pt" cx="216.6" cy="180.2" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 4.0bits · 4.76GB · 99.4%</title></circle><circle class="pt" cx="205.6" cy="211.9" r="5" fill="#8b7cf8"><title>Qwen3.5-9B UD-Q2_K_XL · 4.44GB · 93.5%</title></circle><circle class="pt" cx="204.5" cy="194.7" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 3.6bits · 4.41GB · 96.7%</title></circle><circle class="pt" cx="200.7" cy="198.5" r="5" fill="#8b7cf8"><title>Qwen3.5-9B UD-IQ3_XXS · 4.3GB · 96%</title></circle><circle class="pt" cx="192.8" cy="198.5" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 3.2bits · 4.07GB · 96%</title></circle><circle class="pt" cx="189.3" cy="226.4" r="5" fill="#8b7cf8"><title>Qwen3.5-9B UD-IQ2_M · 3.97GB · 90.8%</title></circle><circle class="pt" cx="186.9" cy="209.2" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 3.0bits · 3.9GB · 94%</title></circle><circle class="pt" cx="174.8" cy="245.2" r="5" fill="#8b7cf8"><title>Qwen3.5-9B 2.6bits · 3.55GB · 87.3%</title></circle><circle class="pt" cx="439.0" cy="182.9" r="5" fill="#38bdf8"><title>Qwen3.8-27B IQ3_XXS · 11.19GB · 98.9%</title></circle><circle class="pt" cx="573.5" cy="185.6" r="5" fill="#38bdf8"><title>Qwen3.8-27B IQ4_XS · 15.08GB · 98.4%</title></circle><circle class="pt" cx="624.4" cy="180.2" r="5" fill="#38bdf8"><title>Qwen3.8-27B Q4_K_M · 16.55GB · 99.4%</title></circle><circle class="pt" cx="717.0" cy="177.5" r="5" fill="#38bdf8"><title>Qwen3.8-27B Q5_K_M · 19.23GB · 99.9%</title></circle><circle class="pt" cx="605.3" cy="178.1" r="5" fill="#34d399"><title>Qwen3.5-27B Q4_K_M · 16GB · 99.8%</title></circle><circle class="pt" cx="536.2" cy="177.0" r="5" fill="#34d399"><title>Qwen3.5-27B IQ4_KS · 14GB · 100%</title></circle><text class="ax" x="467" y="374" text-anchor="middle">文件体积（GB）</text><text class="ax" transform="translate(13,177) rotate(-90)" text-anchor="middle">相对 BF16 保留率（%）</text></svg></div>
+<div class="qf-legend"><span><i style="background:#8b7cf8"></i>Qwen3.5-9B · ShiftAddQwen results.md · Table 1</span><span><i style="background:#38bdf8"></i>Qwen3.8-27B · topabaem/Qwen3.8-27B-STQ · model card</span><span><i style="background:#34d399"></i>Qwen3.5-27B · Pawellll/Qwen3.5-27B-IQ4_KS-GGUF · model card</span></div>
+<p class="qf-note">本站未独立复现这些跑分；分数为发布方自测。 显存只是文件体积的粗略参照，实际占用还含 KV cache、上下文与运行时开销。 Data verified: 2026-12-06.</p>
+</section>
+<section class="qf-card">
+<h2>分面：同口径内的体积 × 跑分</h2>
+<p class="qf-sub">同一评测口径的点才能直接横比；虚线是该口径的“斩杀线”（同尺寸下最高分的前沿）</p>
+<div class="qf-grid"><div class="qf-facet"><h3><span style="color:#8b7cf8">●</span> Qwen3.5-9B</h3><p class="fm">Uniform rerun by ranery/ShiftAddQwen (GGUFs by UnslothAI and ShiftAddQwen) · 13 tiers</p><svg class="qf-plot" viewBox="0 0 560 300" role="img" aria-label="Qwen3.5-9B tasks"><line class="gl" x1="46" y1="262" x2="546" y2="262"/><text class="ax" x="40" y="265.5" text-anchor="end">66</text><line class="gl" x1="46" y1="200.00000000000006" x2="546" y2="200.00000000000006"/><text class="ax" x="40" y="203.50000000000006" text-anchor="end">70</text><line class="gl" x1="46" y1="138.0000000000001" x2="546" y2="138.0000000000001"/><text class="ax" x="40" y="141.5000000000001" text-anchor="end">74</text><line class="gl" x1="46" y1="75.99999999999994" x2="546" y2="75.99999999999994"/><text class="ax" x="40" y="79.49999999999994" text-anchor="end">77</text><line class="gl" x1="46" y1="14" x2="546" y2="14"/><text class="ax" x="40" y="17.5" text-anchor="end">81</text><polyline class="fr" points="94.4,233.4 117.0,144.8 128.0,117.6 150.0,109.0 172.6,73.3 194.5,59.6 203.6,47.7 244.3,42.6"/><circle class="pt" cx="497.6" cy="64.8" r="4.5" fill="var(--brand)"><title>Q8_0 · UnslothAI · 9.79GB · 77.9</title></circle><circle class="pt" cx="244.3" cy="42.6" r="4.5" fill="var(--brand)"><title>Q4_K_M · UnslothAI · 5.87GB · 79.2</title></circle><circle class="pt" cx="203.6" cy="47.7" r="4.5" fill="var(--brand)"><title>UD-Q3_K_XL · UnslothAI · 5.24GB · 78.9</title></circle><circle class="pt" cx="194.5" cy="59.6" r="4.5" fill="var(--brand)"><title>4.4bits · ShiftAddQwen · 5.1GB · 78.2</title></circle><circle class="pt" cx="177.1" cy="93.7" r="4.5" fill="var(--brand)"><title>Q3_K_M · UnslothAI · 4.83GB · 76.2</title></circle><circle class="pt" cx="172.6" cy="73.3" r="4.5" fill="var(--brand)"><title>4.0bits · ShiftAddQwen · 4.76GB · 77.4</title></circle><circle class="pt" cx="151.9" cy="151.6" r="4.5" fill="var(--brand)"><title>UD-Q2_K_XL · UnslothAI · 4.44GB · 72.8</title></circle><circle class="pt" cx="150.0" cy="109.0" r="4.5" fill="var(--brand)"><title>3.6bits · ShiftAddQwen · 4.41GB · 75.3</title></circle><circle class="pt" cx="142.9" cy="117.6" r="4.5" fill="var(--brand)"><title>UD-IQ3_XXS · UnslothAI · 4.3GB · 74.8</title></circle><circle class="pt" cx="128.0" cy="117.6" r="4.5" fill="var(--brand)"><title>3.2bits · ShiftAddQwen · 4.07GB · 74.8</title></circle><circle class="pt" cx="121.5" cy="187.4" r="4.5" fill="var(--brand)"><title>UD-IQ2_M · UnslothAI · 3.97GB · 70.7</title></circle><circle class="pt" cx="117.0" cy="144.8" r="4.5" fill="var(--brand)"><title>3.0bits · ShiftAddQwen · 3.9GB · 73.2</title></circle><circle class="pt" cx="94.4" cy="233.4" r="4.5" fill="var(--brand)"><title>2.6bits · ShiftAddQwen · 3.55GB · 68</title></circle><text class="ax" x="296" y="294" text-anchor="middle">文件体积（GB）</text><text class="ax" transform="translate(12,138) rotate(-90)" text-anchor="middle">tasks</text></svg><p class="qf-src">greedy, thinking off; GSM8K 250 / MMLU-Pro 350 / HumanEval 164 / MGSM 80 items via llama.cpp llama-server; PPL via llama-perplexity against BF16 GGUF, 512-token windows, 40 chunks, wikitext-2. One run per model; differences below ~1.5 points are noise. Hardware A100-40GB. tasks is the mean of the four task columns.</p><p class="qf-src"><a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">ShiftAddQwen results.md · Table 1 ↗</a></p></div><div class="qf-facet"><h3><span style="color:#38bdf8">●</span> Qwen3.8-27B</h3><p class="fm">topabaem STQ controlled measurement study · 4 tiers</p><svg class="qf-plot" viewBox="0 0 560 300" role="img" aria-label="Qwen3.8-27B Top-1"><line class="gl" x1="46" y1="262" x2="546" y2="262"/><text class="ax" x="40" y="265.5" text-anchor="end">85</text><line class="gl" x1="46" y1="200" x2="546" y2="200"/><text class="ax" x="40" y="203.5" text-anchor="end">86</text><line class="gl" x1="46" y1="138" x2="546" y2="138"/><text class="ax" x="40" y="141.5" text-anchor="end">86</text><line class="gl" x1="46" y1="76" x2="546" y2="76"/><text class="ax" x="40" y="79.5" text-anchor="end">87</text><line class="gl" x1="46" y1="14" x2="546" y2="14"/><text class="ax" x="40" y="17.5" text-anchor="end">87</text><polyline class="fr" points="94.4,176.9 363.2,100.6 497.6,42.6"/><circle class="pt" cx="94.4" cy="176.9" r="4.5" fill="var(--brand)"><title>IQ3_XXS · topabaem · 11.19GB · 86</title></circle><circle class="pt" cx="289.5" cy="233.4" r="4.5" fill="var(--brand)"><title>IQ4_XS · topabaem · 15.08GB · 85.63</title></circle><circle class="pt" cx="363.2" cy="100.6" r="4.5" fill="var(--brand)"><title>Q4_K_M · topabaem · 16.55GB · 86.5</title></circle><circle class="pt" cx="497.6" cy="42.6" r="4.5" fill="var(--brand)"><title>Q5_K_M · topabaem · 19.23GB · 86.88</title></circle><text class="ax" x="296" y="294" text-anchor="middle">文件体积（GB）</text><text class="ax" transform="translate(12,138) rotate(-90)" text-anchor="middle">Top-1</text></svg><p class="qf-src">Preregistered 800-item stratified MMLU+ARC, letter logprob, seed 22, 10,000 paired bootstrap, two-sided McNemar, +2.00pp non-inferiority margin; four quant tiers from one BF16 GGUF with one pinned llama.cpp build. Top-1 is accuracy.</p><p class="qf-src"><a href="https://huggingface.co/topabaem/Qwen3.8-27B-STQ" rel="noopener" target="_blank">topabaem/Qwen3.8-27B-STQ · model card ↗</a></p></div><div class="qf-facet"><h3><span style="color:#34d399">●</span> Qwen3.5-27B</h3><p class="fm">Pawellll IQ4_KS (ik_llama.cpp quantisation, HF model card read via mirror) · 3 tiers</p><svg class="qf-plot" viewBox="0 0 560 300" role="img" aria-label="Qwen3.5-27B Average"><line class="gl" x1="46" y1="262" x2="546" y2="262"/><text class="ax" x="40" y="265.5" text-anchor="end">85</text><line class="gl" x1="46" y1="200.00000000000338" x2="546" y2="200.00000000000338"/><text class="ax" x="40" y="203.50000000000338" text-anchor="end">85</text><line class="gl" x1="46" y1="137.99999999999324" x2="546" y2="137.99999999999324"/><text class="ax" x="40" y="141.49999999999324" text-anchor="end">85</text><line class="gl" x1="46" y1="75.99999999999662" x2="546" y2="75.99999999999662"/><text class="ax" x="40" y="79.49999999999662" text-anchor="end">85</text><line class="gl" x1="46" y1="14" x2="546" y2="14"/><text class="ax" x="40" y="17.5" text-anchor="end">85</text><circle class="pt" cx="497.6" cy="42.6" r="4.5" fill="var(--brand)"><title>BF16 · Pawellll · 51GB · 84.9</title></circle><circle class="pt" cx="116.2" cy="233.4" r="4.5" fill="var(--brand)"><title>Q4_K_M · Pawellll · 16GB · 84.7</title></circle><circle class="pt" cx="94.4" cy="42.6" r="4.5" fill="var(--brand)"><title>IQ4_KS · Pawellll · 14GB · 84.9</title></circle><text class="ax" x="296" y="294" text-anchor="middle">文件体积（GB）</text><text class="ax" transform="translate(12,138) rotate(-90)" text-anchor="middle">Average</text></svg><p class="qf-src">100 samples, 0-shot, thinking off, ik_llama.cpp. Very small item count; single-task scores are only a within-study reference. Average is the mean of the listed 10 tasks.</p><p class="qf-src"><a href="https://huggingface.co/Pawellll/Qwen3.5-27B-IQ4_KS-GGUF" rel="noopener" target="_blank">Pawellll/Qwen3.5-27B-IQ4_KS-GGUF · model card ↗</a></p></div></div>
+<p class="qf-note">斩杀线＝同口径内，不存在更小且更高分的点（Pareto 前沿）；只在该口径的实线点之间计算。</p>
+</section>
+<h2 class="qf-sectitle">明细表：全部核实数据点</h2>
+<p class="qf-sub">每条含来源与口径；一手与转述分开标注</p>
+<div class="qf-card qf-tblwrap"><table class="qf-tbl"><thead><tr><th>模型</th><th>量化档</th><th>发布方</th><th class="num">GB</th><th class="num">分数</th><th>口径</th><th>来源</th></tr></thead><tbody><tr><td>Qwen3.5-9B</td><td>Q8_0</td><td>UnslothAI</td><td class="num">9.79</td><td class="num">77.9</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>Q4_K_M</td><td>UnslothAI</td><td class="num">5.87</td><td class="num">79.2</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>UD-Q3_K_XL</td><td>UnslothAI</td><td class="num">5.24</td><td class="num">78.9</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>4.4bits</td><td>ShiftAddQwen</td><td class="num">5.1</td><td class="num">78.2</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>Q3_K_M</td><td>UnslothAI</td><td class="num">4.83</td><td class="num">76.2</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>4.0bits</td><td>ShiftAddQwen</td><td class="num">4.76</td><td class="num">77.4</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>UD-Q2_K_XL</td><td>UnslothAI</td><td class="num">4.44</td><td class="num">72.8</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>3.6bits</td><td>ShiftAddQwen</td><td class="num">4.41</td><td class="num">75.3</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>UD-IQ3_XXS</td><td>UnslothAI</td><td class="num">4.3</td><td class="num">74.8</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>3.2bits</td><td>ShiftAddQwen</td><td class="num">4.07</td><td class="num">74.8</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>UD-IQ2_M</td><td>UnslothAI</td><td class="num">3.97</td><td class="num">70.7</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>3.0bits</td><td>ShiftAddQwen</td><td class="num">3.9</td><td class="num">73.2</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-9B</td><td>2.6bits</td><td>ShiftAddQwen</td><td class="num">3.55</td><td class="num">68</td><td>tasks</td><td><span class="qf-tag pri">一手</span> <a href="https://github.com/ranery/ShiftAddQwen/blob/main/docs/results.md" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.8-27B</td><td>IQ3_XXS</td><td>topabaem</td><td class="num">11.19</td><td class="num">86</td><td>Top-1</td><td><span class="qf-tag pri">一手</span> <a href="https://huggingface.co/topabaem/Qwen3.8-27B-STQ" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.8-27B</td><td>IQ4_XS</td><td>topabaem</td><td class="num">15.08</td><td class="num">85.63</td><td>Top-1</td><td><span class="qf-tag pri">一手</span> <a href="https://huggingface.co/topabaem/Qwen3.8-27B-STQ" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.8-27B</td><td>Q4_K_M</td><td>topabaem</td><td class="num">16.55</td><td class="num">86.5</td><td>Top-1</td><td><span class="qf-tag pri">一手</span> <a href="https://huggingface.co/topabaem/Qwen3.8-27B-STQ" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.8-27B</td><td>Q5_K_M</td><td>topabaem</td><td class="num">19.23</td><td class="num">86.88</td><td>Top-1</td><td><span class="qf-tag pri">一手</span> <a href="https://huggingface.co/topabaem/Qwen3.8-27B-STQ" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-27B</td><td>BF16</td><td>Pawellll</td><td class="num">51</td><td class="num">84.9</td><td>Average</td><td><span class="qf-tag pri">一手（镜像）</span> <a href="https://huggingface.co/Pawellll/Qwen3.5-27B-IQ4_KS-GGUF" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-27B</td><td>Q4_K_M</td><td>Pawellll</td><td class="num">16</td><td class="num">84.7</td><td>Average</td><td><span class="qf-tag pri">一手（镜像）</span> <a href="https://huggingface.co/Pawellll/Qwen3.5-27B-IQ4_KS-GGUF" rel="noopener" target="_blank">↗</a></td></tr><tr><td>Qwen3.5-27B</td><td>IQ4_KS</td><td>Pawellll</td><td class="num">14</td><td class="num">84.9</td><td>Average</td><td><span class="qf-tag pri">一手（镜像）</span> <a href="https://huggingface.co/Pawellll/Qwen3.5-27B-IQ4_KS-GGUF" rel="noopener" target="_blank">↗</a></td></tr></tbody></table></div>
+<h2 class="qf-sectitle">线索但不进图</h2>
+<p class="qf-sub">口径不匹配或仅二手转述，列出供查，不参与散点图</p>
+<div class="qf-grid"><div class="qf-facet"><h3>Qwen3.8-27B-Unleashed</h3><p class="fm"><span class="qf-tag sec">转述</span> <a href="https://blog.csdn.net/gitblog_00227/article/details/156174779" rel="noopener" target="_blank">Media paraphrase (CSDN blog citing a gitcode mirror model card) ↗</a></p><p class="qf-note">Second-hand paraphrase, some values are ranges, and the protocol differs from the three groups above; listed as a lead only, not plotted.</p><div class="qf-tblwrap"><table class="qf-tbl"><thead><tr><th>量化档</th><th class="num">GB</th><th>指标</th></tr></thead><tbody><tr><td>UD-IQ1_M</td><td class="num">6.8</td><td>MMLU · 25.83</td></tr><tr><td>UD-IQ2_S</td><td class="num">8.5</td><td>MMLU · 70.83</td></tr><tr><td>UD-Q2_K_XL</td><td class="num">9.9</td><td>— </td></tr><tr><td>UD-IQ3_XXS</td><td class="num">11</td><td>MMLU · 75</td></tr><tr><td>UD-Q3_K_XL</td><td class="num">13.2</td><td>MMLU · 82.5</td></tr><tr><td>UD-IQ4_XS</td><td class="num">14.3</td><td>MMLU · 81.67</td></tr><tr><td>UD-Q4_K_M</td><td class="num">16.5</td><td>— </td></tr><tr><td>UD-Q5_K_M</td><td class="num">19.8</td><td>— </td></tr><tr><td>UD-Q6_K</td><td class="num">22.1</td><td>— </td></tr></tbody></table></div></div><div class="qf-facet"><h3>Gemma 3（Unsloth Dynamic 3.0）</h3><p class="fm"><span class="qf-tag sec">转述</span> <a href="https://docs.unsloth.ai/basics/dynamic-3.0-ggufs" rel="noopener" target="_blank">undefined ↗</a></p><p class="qf-note">Axes do not match (MMLU table by size, KLD table by quant tier); lead only.</p><div class="qf-tblwrap"><table class="qf-tbl"><thead><tr><th>量化档</th><th class="num">GB</th><th>指标</th></tr></thead><tbody><tr><td>1B dynamic</td><td class="num">0.93</td><td>MMLU 5-shot · 26.12</td></tr><tr><td>4B dynamic</td><td class="num">2.94</td><td>MMLU 5-shot · 55.13</td></tr><tr><td>12B dynamic</td><td class="num">7.52</td><td>MMLU 5-shot · 67.07</td></tr><tr><td>27B dynamic</td><td class="num">16.05</td><td>MMLU 5-shot · 70.64</td></tr></tbody></table></div></div></div>
+<p class="qf-note"><a href="/en/">返回模型首页 →</a></p>
+</div>
+</div>
+</main>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a aria-current="page" href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+<script>
+(function(){
+ var ov=document.getElementById('qf-overview');
+ if(!ov)return;
+ var btns=[].slice.call(document.querySelectorAll('.vbtn'));
+ function redraw(v){
+   btns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===v));});
+   var svg=ov.querySelector('svg');
+   if(!svg)return;
+   [].forEach.call(svg.querySelectorAll('.vline,.vlab'),function(n){n.parentNode.removeChild(n);});
+   if(v>0){
+     var W=900,H=380,m={l:52,r:18},xmax=24;
+     var x=m.l+v/xmax*(W-m.l-m.r);
+     var ns='http://www.w3.org/2000/svg';
+     var ln=document.createElementNS(ns,'line');ln.setAttribute('class','vline');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',m.t);ln.setAttribute('y2',H-m.b);svg.appendChild(ln);
+     var tx=document.createElementNS(ns,'text');tx.setAttribute('class','vlab');tx.setAttribute('x',x+4);tx.setAttribute('y',H-m.b-6);tx.textContent=v+'GB';svg.appendChild(tx);
+   }
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){redraw(+b.dataset.v);});});
+ redraw(0);
+})();
+</script>
+</body></html>
