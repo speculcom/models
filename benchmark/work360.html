@@ -116,12 +116,15 @@
 .bw-kind.k-quant-official{color:var(--cat-blue-ink,var(--brand));border-color:var(--cat-blue-ink,var(--brand))}
 .bw-kind.k-unverified{color:var(--cat-amber-ink);border-color:var(--cat-amber-ink)}
 .bw-note a,.bw-sub a,.bw-card a{color:var(--brand)}
-.bw-tblwrap{overflow-x:auto;margin-top:1em}
-table.bw-tbl{border-collapse:collapse;width:100%;font-size:.9em}
-.bw-tbl th,.bw-tbl td{border:1px solid var(--line);padding:.55em .65em;text-align:left;vertical-align:top}
+.bw-tblwrap{overflow-x:auto;margin-top:1em;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bw-scrollhint{display:none;font-size:.78em;color:var(--ink-dim);margin:.5em 0 -.35em}
+table.bw-tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:.9em}
+.bw-tbl th,.bw-tbl td{border:1px solid var(--line);padding:.55em .65em;text-align:left;vertical-align:top;white-space:nowrap}
 .bw-tbl thead th{background:var(--plot-bg);color:var(--ink);font-weight:600;white-space:nowrap}
 .bw-tbl tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--plot-bg) 60%, transparent)}
 .bw-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bw-tbl td.lab-tiny{max-width:24em;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.bw-scrollhint{display:block}.bw-tbl td.lab-tiny{max-width:none}}
 .bw-tbl tr.best td{color:var(--cat-teal-ink)}
 /* 固定一行三张，图更大更清楚；窄屏降级两列/一列 */
 .bw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em}
@@ -159,7 +162,7 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
 <svg id="mtChart" class="bw-plot" viewBox="0 0 920 520" role="img"></svg>
 <div class="bw-legend" id="mtLegend"></div>
 <p class="bw-note">Pareto 前沿（同图内不被更小且更高分的点支配） · 官方原权重分：Qwen4-35B-A3B 42.9 / Qwen3.8-Flash-Next 43.7 / Qwen3.8-27B 37.1 / Inkling-2-Mini 30.4</p>
-<div class="bw-tblwrap"><table class="bw-tbl"><thead><tr><th>量化档</th><th>模型</th><th>机构</th><th class="num">体积 GB</th><th class="num">保真度</th><th class="num">估算分</th><th class="num">占官方</th></tr></thead><tbody id="mtRows"></tbody></table></div>
+<p class="bw-scrollhint">← 左右滑动查看完整表格 →</p><div class="bw-tblwrap"><table class="bw-tbl"><thead><tr><th>量化档</th><th>模型</th><th>机构</th><th class="num">体积 GB</th><th class="num">保真度</th><th class="num">估算分</th><th class="num">占官方</th></tr></thead><tbody id="mtRows"></tbody></table></div>
 <p class="bw-note">估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：2026-12-06。</p>
 </section>
 </main>
