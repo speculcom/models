@@ -7,7 +7,7 @@
 <meta content="把模型官方基准分与各量化档的保真度相乘，估算每个模型、每个量化、每个体积下大致能达到的质量跑分；12 项基准逐项成页，可多选对比。" name="description"/>
 <link href="https://models.specul.com/benchmark/apex-agents.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Quant benchmarks · Models" property="og:site_name"/>
+<meta content="量化基准专栏 · 模型站" property="og:site_name"/>
 <meta content="https://models.specul.com/benchmark/apex-agents.html" property="og:url"/>
 <meta content="APEX Agents 1.1 · 模型站" property="og:title"/>
 <meta content="把模型官方基准分与各量化档的保真度相乘，估算每个模型、每个量化、每个体积下大致能达到的质量跑分；12 项基准逐项成页，可多选对比。" property="og:description"/>
@@ -51,7 +51,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to English" class="icon-btn" href="https://models.specul.com/en/benchmark/apex-agents.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -100,30 +100,38 @@
 .bw-ctrl>span{font-size:.9em;color:var(--ink-dim);margin-right:.2em}
 .bw-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.34em .78em;font:inherit;font-size:.85em;cursor:pointer;line-height:1.2}
 .bw-btn:hover{border-color:var(--brand)}.bw-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-on)}
-.bw-plot{width:100%;height:auto;display:block;overflow:visible}
-.bw-plot text{font-family:inherit;fill:var(--ink-dim);font-size:11px}.bw-plot .lbl{fill:var(--ink);font-size:11px}
-.bw-plot .gl{stroke:var(--line);stroke-width:1}.bw-plot .bl{stroke:var(--ink-dim);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
-.bw-plot .vline{stroke:var(--cat-amber-ink);stroke-width:1;stroke-dasharray:4 4;opacity:.55}
-.bw-plot .vlab{fill:var(--cat-amber-ink);font-size:10px}.bw-plot .fr{stroke:var(--brand);stroke-width:1.5;stroke-dasharray:5 4;fill:none;opacity:.85}
-.bw-plot .pt{stroke:var(--panel);stroke-width:1.3}
+/* 绘图底色与网格线用 color-mix 从品牌变量派生，明暗主题都自动适配 */
+.bw-wrap{--plot-bg:color-mix(in srgb, var(--panel) 90%, var(--ink));--grid:color-mix(in srgb, var(--line) 45%, var(--ink-dim))}
+.bw-plot{width:100%;height:auto;display:block;overflow:visible;background:var(--plot-bg);border:1px solid var(--line);border-radius:10px}
+.bw-plot text{font-family:inherit;fill:var(--ink);font-size:13px}.bw-plot .lbl{fill:var(--ink);font-size:13px}
+.bw-plot .gl{stroke:var(--grid);stroke-width:1.2}.bw-plot .bl{stroke:var(--cat-amber-ink);stroke-width:1.2;stroke-dasharray:4 5;opacity:.8}
+.bw-plot .vline{stroke:var(--cat-amber-ink);stroke-width:1.5;stroke-dasharray:5 4;opacity:.85}
+.bw-plot .vlab{fill:var(--cat-amber-ink);font-size:12px}.bw-plot .fr{stroke:var(--brand);stroke-width:2.2;stroke-dasharray:6 4;fill:none;opacity:.95}
+.bw-plot .pt{stroke:var(--plot-bg);stroke-width:1.8}
 .bw-legend{display:flex;flex-wrap:wrap;gap:.4em 1em;margin:.7em 0 0;font-size:.85em;color:var(--ink-dim)}
 .bw-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.3em;vertical-align:-1px}
 .bw-note{font-size:.87em;color:var(--ink-dim);margin:.85em 0 0;line-height:1.7;border-left:2px solid var(--line);padding-left:.9em}
 .bw-note a,.bw-sub a,.bw-card a{color:var(--brand)}
 .bw-tblwrap{overflow-x:auto;margin-top:1em}
-table.bw-tbl{border-collapse:collapse;width:100%;font-size:.88em}
-.bw-tbl th,.bw-tbl td{border-bottom:1px solid var(--line);padding:.5em .6em;text-align:left;vertical-align:top}
-.bw-tbl th{color:var(--ink-dim);font-weight:600;white-space:nowrap}
+table.bw-tbl{border-collapse:collapse;width:100%;font-size:.9em}
+.bw-tbl th,.bw-tbl td{border:1px solid var(--line);padding:.55em .65em;text-align:left;vertical-align:top}
+.bw-tbl thead th{background:var(--plot-bg);color:var(--ink);font-weight:600;white-space:nowrap}
+.bw-tbl tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--plot-bg) 60%, transparent)}
 .bw-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
 .bw-tbl tr.best td{color:var(--cat-teal-ink)}
 .bw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1em}
 .bw-metric{border:1px solid var(--line);border-radius:12px;padding:1em;background:var(--panel);display:flex;flex-direction:column;gap:.5em}
-.bw-metric h3{margin:0;font-size:1.02em}.bw-metric .mini{width:100%;height:auto;display:block}
+.bw-metric h3{margin:0;font-size:1.02em}
+.bw-metric .mini{width:100%;height:auto;display:block;background:var(--plot-bg);border:1px solid var(--line);border-radius:8px}
+.bw-metric .mini text{font-size:12px}
 .bw-metric .bw-foot{font-size:.82em;color:var(--ink-dim);line-height:1.55}
 .bw-metric a{text-decoration:none;font-size:.86em}
-.bw-mat{overflow-x:auto}.bw-mat table{font-size:.82em;min-width:100%}
-.bw-mat th,.bw-mat td{padding:.42em .55em;border-bottom:1px solid var(--line);white-space:nowrap;text-align:center}
-.bw-mat th{color:var(--ink-dim);position:sticky;left:0;background:var(--panel);text-align:left}
+.bw-mat{overflow-x:auto}.bw-mat table{font-size:.86em;min-width:100%;border-collapse:collapse}
+.bw-mat th,.bw-mat td{padding:.5em .6em;border:1px solid var(--line);white-space:nowrap;text-align:center}
+.bw-mat th{color:var(--ink);position:sticky;left:0;background:var(--plot-bg);text-align:left;font-weight:600}
+.bw-mat td.lv2{background:color-mix(in srgb, var(--cat-teal-ink) 24%, transparent);color:var(--cat-teal-ink);font-weight:700}
+.bw-mat td.lv1{background:color-mix(in srgb, var(--cat-amber-ink) 16%, transparent);color:var(--cat-amber-ink)}
+.bw-mat td.lv0{opacity:.45}
 .bw-detail{font-size:.86em;color:var(--ink-dim);padding:.55em .8em;border-left:2px solid var(--line);margin:.35em 0;line-height:1.7}
 details.bw-det{border:1px solid var(--line);border-radius:8px;padding:.5em .8em;margin:.4em 0}
 details.bw-det summary{cursor:pointer;font-weight:600}
@@ -141,7 +149,7 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
 <div class="bw-ctrl"><span>模型</span><span id="mtModels"></span></div>
 <div class="bw-ctrl"><span>机构 / 面板</span><span id="mtPanels"></span></div>
 <div class="bw-ctrl"><span>显存档位</span><span id="mtVram"></span></div>
-<svg id="mtChart" class="bw-plot" viewBox="0 0 660 380" role="img"></svg>
+<svg id="mtChart" class="bw-plot" viewBox="0 0 920 520" role="img"></svg>
 <div class="bw-legend" id="mtLegend"></div>
 <p class="bw-note">Pareto 前沿（同图内不被更小且更高分的点支配） · 官方原权重分：Qwen4-35B-A3B 59 / Qwen3.8-Flash-Next 61 / Qwen3.8-27B 47.5 / Inkling-2-Mini 50.9</p>
 <div class="bw-tblwrap"><table class="bw-tbl"><thead><tr><th>量化档</th><th>模型</th><th>机构</th><th class="num">体积 GB</th><th class="num">保真度</th><th class="num">估算分</th><th class="num">占官方</th></tr></thead><tbody id="mtRows"></tbody></table></div>
@@ -169,12 +177,12 @@ function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'
 function estimate(t,q,metric){var m=DATA.models.filter(function(x){return x.name===q.model})[0];if(!m)return null;var base=metric.elo?(m.elo.brief||null):(m.scores[metric.key]!=null?m.scores[metric.key]:null);if(base==null)return null;return {base:base,val:base*q.fidelity/100}}
 function plot(host,metric,models,panels,vram,small){
 var qs=DATA.tiers.filter(function(q){return models.indexOf(q.model)>=0&&panels.indexOf(q.panel)>=0&&(!vram||q.gb<=vram)}).map(function(q){var e=estimate(0,q,metric);return e?{q:q,e:e,c:(DATA.models.filter(function(m){return m.name===q.model})[0]||{}).color||'#888'}:null}).filter(Boolean);
-var W=small?300:660,H=small?170:380,m={l:small?46:54,r:small?18:14,t:14,b:small?34:46},iw=W-m.l-m.r,ih=H-m.t-m.b;
+var W=small?360:920,H=small?210:520,m={l:small?52:66,r:small?20:26,t:small?18:28,b:small?42:64},iw=W-m.l-m.r,ih=H-m.t-m.b;
 var xs=qs.map(function(p){return p.q.gb}),ys=qs.map(function(p){return p.e.val});
 var xmax=Math.max.apply(null,xs.concat([1]))*1.06,ymax=Math.max.apply(null,ys.concat([metric.elo?1600:100]))*1.08,ymin=0;
 var X=function(v){return m.l+(v/xmax)*iw},Y=function(v){return H-m.b-((v-ymin)/(ymax-ymin||1))*ih};
 var s='<svg class="bw-plot" viewBox="0 0 '+W+' '+H+'" role="img">';
-for(var g=0;g<=4;g++){var gy=m.t+g*ih/4;s+='<line class="gl" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+gy+'" y2="'+gy+'"/><text x="'+(m.l-7)+'" y="'+(gy+4)+'" text-anchor="end">'+(ymax-(g*ymax/4)).toFixed(metric.elo?0:0)+'</text>'}
+for(var g=0;g<=4;g++){var gy=m.t+g*ih/4;s+='<line class="gl" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+gy+'" y2="'+gy+'"/><text x="'+(m.l-7)+'" y="'+(gy+4)+'" text-anchor="end">'+(ymax-(g*ymax/4)).toFixed(0)+'</text>'}
 s+='<line class="gl" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+(H-m.b)+'" y2="'+(H-m.b)+'"/>';
 [0,.25,.5,.75,1].forEach(function(f){s+='<text x="'+(m.l+f*iw)+'" y="'+(H-m.b+17)+'" text-anchor="middle">'+(f*xmax).toFixed(0)+'</text>'});
 if(!small)s+='<text x="'+(m.l+iw/2)+'" y="'+(H-5)+'" text-anchor="middle">GB</text>';
@@ -182,7 +190,7 @@ var sorted=qs.slice().sort(function(a,b){return a.q.gb-b.q.gb}),hi=-1e9,front=[]
 sorted.forEach(function(p){if(p.e.val>hi){front.push(p);hi=p.e.val}});
 if(front.length>1)s+='<polyline class="fr" points="'+front.map(function(p){return X(p.q.gb)+','+Y(p.e.val)}).join(' ')+'"/>';
 if(vram&&vram<=xmax){var vx=X(vram);s+='<line class="vline" x1="'+vx+'" x2="'+vx+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/><text class="vlab" x="'+(vx+4)+'" y="'+(m.t+12)+'">'+vram+'GB</text>'}
-qs.forEach(function(p){var isF=front.indexOf(p)>=0;s+='<circle class="pt" cx="'+X(p.q.gb)+'" cy="'+Y(p.e.val)+'" r="'+(small?(isF?4:3):(isF?6:4.6))+'" fill="'+p.c+'"><title>'+esc(p.q.model+' · '+p.q.q+' · '+p.q.gb+'GB · est '+p.e.val.toFixed(1)+' · fidelity '+p.q.fidelity+'%')+'</title></circle>'});
+qs.forEach(function(p){var isF=front.indexOf(p)>=0;s+='<circle class="pt" cx="'+X(p.q.gb)+'" cy="'+Y(p.e.val)+'" r="'+(small?(isF?5:3.8):(isF?8:6))+'" fill="'+p.c+'"><title>'+esc(p.q.model+' · '+p.q.q+' · '+p.q.gb+'GB · est '+p.e.val.toFixed(1)+' · fidelity '+p.q.fidelity+'%')+'</title></circle>'});
 s+='</svg>';return s;
 }
 function chips(host,items,selected,onChange,withAll){
@@ -196,7 +204,7 @@ var vr=$('idxVram'),v=0;
 function draw(){var host=$('idxGrid');host.innerHTML='';DATA.metrics.forEach(function(metric){
 var card=document.createElement('div');card.className='bw-metric';
 var best=[];DATA.models.forEach(function(m){var cand=DATA.tiers.filter(function(q){return q.model===m.name&&(!v||q.gb<=v)}).map(function(q){var e=estimate(0,q,metric);return e?{q:q,val:e.val}:null}).filter(Boolean).sort(function(a,b){return b.val-a.val})[0];if(cand)best.push({m:m,c:cand})});
-var mini='<svg class="mini" viewBox="0 0 300 170">'+plot({innerHTML:''},metric,DATA.models.map(function(m){return m.name}),DATA.panels,v,true).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</svg>';
+var mini='<svg class="mini" viewBox="0 0 360 210">'+plot({innerHTML:''},metric,DATA.models.map(function(m){return m.name}),DATA.panels,v,true).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</svg>';
 card.innerHTML='<h3>'+esc(metric.name)+'</h3><div>'+mini+'</div><div class="bw-foot">'+(best.length?best.map(function(b){return esc(b.m.name.split('-')[0])+' '+b.c.val.toFixed(1)+' ('+b.c.q.q+')'}).join('<br>'):T.noFit)+'</div><a href="./'+metric.slug+'.html'+(DATA.en?'':'')+'">'+T.open+' →</a>';host.appendChild(card)});
 drawMatrix();}
 function drawMatrix(){var h=$('idxMatrix');var head='<tr><th>'+T.colMetric+'</th>'+DATA.models.map(function(m){return '<th>'+esc(m.name)+'</th>'}).join('')+'</tr>';var body=DATA.metrics.map(function(metric){var cells=DATA.models.map(function(m){var cand=DATA.tiers.filter(function(q){return q.model===m.name&&(!v||q.gb<=v)}).map(function(q){var e=estimate(0,q,metric);return e?{q:q,val:e.val}:null}).filter(Boolean).sort(function(a,b){return b.val-a.val})[0];return '<td>'+(cand?cand.val.toFixed(1)+'<br><span style="opacity:.7;font-size:.8em">'+esc(cand.q.q)+'</span>':T.noFit)+'</td>'}).join('');return '<tr><td>'+esc(metric.name)+'</td>'+cells+'</tr>'}).join('');h.innerHTML=head+body}
