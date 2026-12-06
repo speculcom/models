@@ -322,6 +322,30 @@
   <url><loc>https://models.specul.com/en/series/qwen3-8/</loc></url>
   <url><loc>https://models.specul.com/quant-frontier.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://models.specul.com/en/quant-frontier.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://models.specul.com/quant-lab.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://models.specul.com/en/quant-lab.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/index.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/index.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/terminal-bench.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/terminal-bench.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/deepswe.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/deepswe.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/frontiercode.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/frontiercode.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/nl2repo.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/nl2repo.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/apex-agents.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/apex-agents.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/work360.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/work360.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/automationbench.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/automationbench.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/healthbench.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/healthbench.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/gpqa.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/gpqa.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/chartography.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/chartography.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/videoindex.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/videoindex.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://models.specul.com/benchmark/aa-briefcase.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://models.specul.com/en/benchmark/aa-briefcase.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
