@@ -116,12 +116,15 @@
 .bw-kind.k-quant-official{color:var(--cat-blue-ink,var(--brand));border-color:var(--cat-blue-ink,var(--brand))}
 .bw-kind.k-unverified{color:var(--cat-amber-ink);border-color:var(--cat-amber-ink)}
 .bw-note a,.bw-sub a,.bw-card a{color:var(--brand)}
-.bw-tblwrap{overflow-x:auto;margin-top:1em}
-table.bw-tbl{border-collapse:collapse;width:100%;font-size:.9em}
-.bw-tbl th,.bw-tbl td{border:1px solid var(--line);padding:.55em .65em;text-align:left;vertical-align:top}
+.bw-tblwrap{overflow-x:auto;margin-top:1em;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bw-scrollhint{display:none;font-size:.78em;color:var(--ink-dim);margin:.5em 0 -.35em}
+table.bw-tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:.9em}
+.bw-tbl th,.bw-tbl td{border:1px solid var(--line);padding:.55em .65em;text-align:left;vertical-align:top;white-space:nowrap}
 .bw-tbl thead th{background:var(--plot-bg);color:var(--ink);font-weight:600;white-space:nowrap}
 .bw-tbl tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--plot-bg) 60%, transparent)}
 .bw-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bw-tbl td.lab-tiny{max-width:24em;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.bw-scrollhint{display:block}.bw-tbl td.lab-tiny{max-width:none}}
 .bw-tbl tr.best td{color:var(--cat-teal-ink)}
 /* 固定一行三张，图更大更清楚；窄屏降级两列/一列 */
 .bw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em}
@@ -159,7 +162,7 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
 <svg id="mtChart" class="bw-plot" viewBox="0 0 920 520" role="img"></svg>
 <div class="bw-legend" id="mtLegend"></div>
 <p class="bw-note">Pareto frontier (not dominated by a smaller, higher-scoring point in-chart) · Original-weight score：Qwen4-35B-A3B 86.9 / Qwen3.8-Flash-Next 91.7 / Qwen3.8-27B 89.2 / Inkling-2-Mini 86.9</p>
-<div class="bw-tblwrap"><table class="bw-tbl"><thead><tr><th>Tier</th><th>Models</th><th>Vendor</th><th class="num">Size GB</th><th class="num">Fidelity</th><th class="num">Estimate</th><th class="num">Of official</th></tr></thead><tbody id="mtRows"></tbody></table></div>
+<p class="bw-scrollhint">← swipe to see the full table →</p><div class="bw-tblwrap"><table class="bw-tbl"><thead><tr><th>Tier</th><th>Models</th><th>Vendor</th><th class="num">Size GB</th><th class="num">Fidelity</th><th class="num">Estimate</th><th class="num">Of official</th></tr></thead><tbody id="mtRows"></tbody></table></div>
 <p class="bw-note">Estimates splice different protocols: official benchmarks are agentic / general-purpose, while quant fidelity comes from vendor self-tests (AIME25 / GPQA-D / LCB / 4-Bench and others). There is no shared task subset; the only literal overlap, GPQA, uses different question subsets. Use this to judge &quot;clearly better / close&quot;, never as a citable measured score. Nothing here was independently reproduced; scores are publisher-reported or re-layered from public data. Data verified：2026-12-06。</p>
 </section>
 </main>
