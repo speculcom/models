@@ -148,22 +148,30 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
 #pkTip .tt{font-weight:700;margin-bottom:.3em}
 #pkTip .tr{color:var(--ink-dim);margin:.15em 0}#pkTip .tr b{color:var(--ink)}
 .pk-tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05em .45em;font-size:.76em;margin:.1em .2em .1em 0;background:var(--plot-bg)}
-/* model nav cards */
-.pk-navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7em}
-.pk-navcard{display:flex;flex-direction:column;gap:.3em;border:1px solid var(--line);background:var(--plot-bg);border-radius:12px;padding:.85em .9em;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s}
-.pk-navcard:hover{border-color:var(--brand)}
-.pk-navcard.cur{border-color:var(--brand);background:color-mix(in srgb, var(--brand) 10%, transparent)}
-.pk-navcard .nm{font-weight:700;font-size:1em;display:flex;align-items:center;gap:.5em}
-.pk-navcard .sb{font-size:.78em;color:var(--ink-dim);line-height:1.45}
+/* flat benchmark buttons */
+.pk-metrics{display:flex;flex-wrap:wrap;gap:.4em}
+.pk-metric{border:1px solid var(--line);background:var(--plot-bg);color:var(--ink);border-radius:999px;padding:.3em .7em;font:inherit;font-size:.84em;cursor:pointer;line-height:1.3;white-space:nowrap}
+.pk-metric:hover{border-color:var(--brand)}
+.pk-metric[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-on);font-weight:700}
+/* compact one-line model nav */
+.pk-modnav{font-size:.85em;color:var(--ink-dim);margin:.7em 0 0;line-height:1.7}
+.pk-modnav .pk-modnav-h{color:var(--ink);font-weight:600;margin-right:.35em}
+.pk-modnav a{color:var(--brand);text-decoration:none}
+.pk-modnav a:hover{text-decoration:underline}
+.pk-modnav .sep{opacity:.45;margin:0 .45em}
 @media(max-width:760px){.pk-ctrl>span.pk-lab{min-width:auto;width:100%}}
 </style>
 <div class="bw-crumb"><a href="./index.html">Back to benchmark hub</a> · <a href="./matrix4d.html">Matrix 4D</a></div>
 <section class="bw-hero"><h1>27B · quant selection 3D</h1><p>Focused on 27B. Narrow by VRAM tier, quant family, bit width and publisher — see roughly what score each tier reaches on the selected benchmark.</p><span class="bw-badge">Single-model 3D · three-layer filter × estimates</span><a class="bw-sib" href="./index.html">Read the method →</a></section>
-<section class="bw-card"><h2>Switch model</h2><p class="bw-sub">Go back to the 4D overview to compare across models, or open another per-model page.</p><div class="pk-navgrid"><a class="pk-navcard" href="./matrix4d.html"><span class="nm"><i class="pk-dot" style="background:var(--brand)"></i>4D overview</span><span class="sb">All models · four-layer filter · 54 tiers</span></a><a class="pk-navcard" href="./matrix3d-qwen4-35b-a3b.html"><span class="nm"><i class="pk-dot" style="background:#e8590c"></i>Qwen4</span><span class="sb">35B-A3B MoE · fits 24GB · 25 tiers</span></a><a class="pk-navcard" href="./matrix3d-qwen38-flash-next.html"><span class="nm"><i class="pk-dot" style="background:#7048e8"></i>Flash-Next</span><span class="sb">125B MoE · needs 66GB+ · 4 tiers</span></a><a class="pk-navcard" href="./matrix3d-inkling2-mini.html"><span class="nm"><i class="pk-dot" style="background:#2f9e44"></i>Inkling</span><span class="sb">26B MoE-A3.4B · compact · 13 tiers</span></a></div></section>
-<section class="bw-card"><h2>How it works</h2><div class="bw-formula">estimate(M, Q, T) = official(M, T) × fidelity(Q) / 100</div>
-<p class="bw-sub">Official scores come from Qwen’s four-model same-protocol original-weight table; fidelity comes from each publisher’s measured retention for its own tiers (geometric mean of per-test retention inside one panel). The two layers use different evaluations — a directional estimate, not a measured score.</p><p class="bw-note">Narrow with the tags below (multi-select within a layer = “or”, across layers = “and”) → click a point in the chart to lock it in the table.</p></section>
 <section class="bw-card"><h2>Benchmark</h2>
-<div class="pk-ctrl"><span class="pk-lab">Benchmark</span><select class="bw-sel" id="pkMetric"><option value="tb">Terminal Bench 4.1</option><option value="ds">DeepSWE v1.1</option><option value="fc">FrontierCode 2.0</option><option value="nl">NL2Repo</option><option value="apex">APEX Agents 1.1</option><option value="work">Work360</option><option value="auto">AutomationBench-AA</option><option value="health">HealthBench Pro</option><option value="gpqa">GPQA</option><option value="chart">Chartography</option><option value="video">VideoIndex</option><option value="brief">AA-Briefcase (Elo)</option></select></div>
+<p class="bw-sub">Pick a benchmark — the chart and table instantly switch to estimated scores on that task.</p>
+<div class="pk-metrics" id="pkMetric"><button class="pk-metric" data-key="tb" aria-pressed="true">Terminal Bench 4.1</button><button class="pk-metric" data-key="ds" aria-pressed="false">DeepSWE v1.1</button><button class="pk-metric" data-key="fc" aria-pressed="false">FrontierCode 2.0</button><button class="pk-metric" data-key="nl" aria-pressed="false">NL2Repo</button><button class="pk-metric" data-key="apex" aria-pressed="false">APEX Agents 1.1</button><button class="pk-metric" data-key="work" aria-pressed="false">Work360</button><button class="pk-metric" data-key="auto" aria-pressed="false">AutomationBench-AA</button><button class="pk-metric" data-key="health" aria-pressed="false">HealthBench Pro</button><button class="pk-metric" data-key="gpqa" aria-pressed="false">GPQA</button><button class="pk-metric" data-key="chart" aria-pressed="false">Chartography</button><button class="pk-metric" data-key="video" aria-pressed="false">VideoIndex</button><button class="pk-metric" data-key="brief" aria-pressed="false">AA-Briefcase (Elo)</button></div>
+</section>
+<section class="bw-card"><h2>Scatter · size × estimated score</h2><p class="bw-sub">X = size GB (further left saves VRAM) · Y = estimated score (higher is better) · line = 24GB single-card budget; click a point to lock, hover for details.</p>
+<svg id="pkPlot" class="pk-plot" viewBox="0 0 980 520" role="img"></svg>
+<div class="pk-legend" id="pkLegend"></div>
+<div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input type="checkbox" id="pkLabels"/> Show tier labels</label><span class="pk-stat" id="pkChartStat"></span></div>
+<div class="pk-modnav"><span class="pk-modnav-h">Other models：</span><a href="./matrix4d.html">4D overview</a><span class="sep">·</span><a href="./matrix3d-qwen4-35b-a3b.html">Qwen4</a><span class="sep">·</span><a href="./matrix3d-qwen38-flash-next.html">Flash-Next</a><span class="sep">·</span><a href="./matrix3d-inkling2-mini.html">Inkling</a></div>
 </section>
 <section class="bw-card"><h2>① VRAM tier — ④ Publisher / protocol</h2>
 <p class="bw-sub">Narrow with the tags below (multi-select within a layer = “or”, across layers = “and”) → click a point in the chart to lock it in the table.</p>
@@ -181,11 +189,6 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
   <span class="pk-stat" id="pkStat"></span>
 </div>
 </section>
-<section class="bw-card"><h2>Scatter · size × estimated score</h2><p class="bw-sub">X = size GB (further left saves VRAM) · Y = estimated score (higher is better) · line = 24GB single-card budget; click a point to lock, hover for details.</p>
-<svg id="pkPlot" class="pk-plot" viewBox="0 0 980 520" role="img"></svg>
-<div class="pk-legend" id="pkLegend"></div>
-<div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input type="checkbox" id="pkLabels"/> Show tier labels</label><span class="pk-stat" id="pkChartStat"></span></div>
-</section>
 <section class="bw-card"><h2>Filtered results</h2>
 <p class="bw-scrollhint">← swipe to see the full table →</p><div class="bw-tblwrap"><table class="bw-tbl"><thead><tr>
 <th>Tier</th><th>Model</th><th>Vendor / panel</th><th class="num">Size GB</th><th class="num">Fidelity</th><th class="num">Estimate</th><th class="num">Of official</th><th>Source</th>
@@ -193,6 +196,8 @@ select.bw-sel{background:var(--panel);color:var(--ink);border:1px solid var(--li
 <p class="bw-note"><b>Boundary</b>：Fidelity comes from each publisher’s own panel and is not comparable across models — judge direction only. Values above 100% of official should be read as parity-within-variance, not as beating the original weights. Estimates splice different protocols with no shared task subset; treat them as directional, never as citable measured scores.</p>
 <p class="bw-note">“Recommended” = the tier flagged by the publisher/ledger as preferred within one model (e.g. ISTA recommended, 24GB pick, sweet spot), not a cross-model ranking. Nothing here was independently reproduced; scores are publisher-reported or re-layered from public data. Data verified：2026-12-06。</p>
 </section>
+<section class="bw-card"><h2>How it works</h2><div class="bw-formula">estimate(M, Q, T) = official(M, T) × fidelity(Q) / 100</div>
+<p class="bw-sub">Official scores come from Qwen’s four-model same-protocol original-weight table; fidelity comes from each publisher’s measured retention for its own tiers (geometric mean of per-test retention inside one panel). The two layers use different evaluations — a directional estimate, not a measured score.</p></section>
 </main>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
@@ -339,9 +344,10 @@ function render(){
   }).join('');
 }
 /* init controls */
-var msel=$('pkMetric');
-for(var mi=0;mi<msel.options.length;mi++){if(msel.options[mi].value===state.metric){msel.selectedIndex=mi;break}}
-msel.onchange=function(){state.metric=msel.value;state.lockedId=null;render()};
+var mbtns=document.querySelectorAll('#pkMetric .pk-metric');
+function syncMetric(){for(var i=0;i<mbtns.length;i++){mbtns[i].setAttribute('aria-pressed',mbtns[i].getAttribute('data-key')===state.metric?'true':'false')}}
+for(var mi=0;mi<mbtns.length;mi++){(function(b){b.onclick=function(){state.metric=b.getAttribute('data-key');state.lockedId=null;syncMetric();render()}})(mbtns[mi])}
+syncMetric();
 $('pkClear').onclick=function(){clearLayerSel();state.model=DATA.fixedModel||'ALL';state.primaryOnly=false;state.only24=false;state.lockedId=null;
   $('pkPrimary').setAttribute('aria-pressed','false');$('pk24').setAttribute('aria-pressed','false');buildModelBtns();buildLayers();render()};
 $('pkPrimary').onclick=function(){state.primaryOnly=!state.primaryOnly;this.setAttribute('aria-pressed',state.primaryOnly?'true':'false');render()};
