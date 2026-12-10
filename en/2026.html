@@ -162,8 +162,8 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Models · 2026 additions · 2026-12-08</p>
-<h1 class="u26-h1">Thirty-five key nodes rewrote the 2026 selection table</h1>
+<p class="u26-kicker">Models · 2026 additions · 2026-12-10</p>
+<h1 class="u26-h1">Thirty-seven key nodes rewrote the 2026 selection table</h1>
 <p class="u26-lede">Only 2026 models that change selection: GLM-5.4, Tencent Hy4, Inkling 2 Small, Inkling 2 Mini, Mistral Large 4, Muse Spark, MiMo-V2.6, DeepSeek V4.1 Flash, GLM-5.3 and Nous Arete-27B, plus the Kimi K3 date correction and Microsoft MAI's seven-model launch. Five late entries are added: LongCat Avatar 1.6, MAGI-2, Seedance 2.5 Flash, Ling-3.2-air and ERNIE 5.5 Flash Preview. Each states specs, licence and what it does not claim.</p>
 <p class="u26-note">Parameters, context and licence come from official model cards; capability scores are third-party indices and labelled. This site does not rank models or treat vendor claims as measurement. GLM-5.4 is a closed release with no weights yet and is labelled as such; one quantisation result does not get its own model card: NariQ compresses Qwen3.8-27B to 3.0 / 2.5 bpw (10.1 / 8.4GB) and stays level with BF16 on DeepSWE and Terminal Bench; 2.0bpw degrades. See the papers site.</p>
 </div></section>
@@ -224,7 +224,23 @@ Open weights
 <circle cx="120" cy="502" r="6" style="fill:var(--cat-violet)"></circle>
 <text class="vz-t-strong" x="140" y="507">Kimi K3</text>
 Open weights / corrections</svg><figcaption>Newest first by official release / open-weights date; Kimi K3 is a date correction, not a new release.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="vlx-decide">
+<div class="u26-grid"><article class="u26-card" id="ideogram-4-6-dev">
+    <div class="u26-meta"><span class="u26-badge">2026-12-09</span><span class="u26-tag">Open weights / image generation</span></div>
+    <h2>Ideogram 4.6 dev open weights: a 9.3B image model that fits a 24GB GPU</h2>
+    <p class="u26-p">Ideogram opened Ideogram 4.6-dev weights on Hugging Face on 9 December: a 9.3B single-stream DiT with Qwen3-VL-8B-Instruct as text encoder. Full bf16 needs about 38GB; fp8 (~21GB) and nf4 (~14GB) fit a single 24GB GPU. Code is Apache-2.0; weights use the ideogram-4-6-non-commercial licence, which allows commercial use under $1M annual revenue. The repository is gated: download after accepting the terms.</p>
+    <dl class="u26-dl"><dt>Architecture</dt><dd>9.3B single-stream DiT; Qwen3-VL-8B-Instruct text encoder</dd><dt>Memory</dt><dd>~38GB bf16; ~21GB fp8; ~14GB nf4 (fp8/nf4 fit one 24GB GPU)</dd><dt>Licence</dt><dd>Code Apache-2.0; weights under ideogram-4-6-non-commercial (commercial use allowed under $1M annual revenue)</dd><dt>Leaderboard</dt><dd>First on the Rapidata Multi-step Image Edit leaderboard (checked 9 Dec)</dd><dt>Access</dt><dd>Gated Hugging Face repository</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>Multi-step image editing is a common agent action. At this size, a multi-step editing model that runs on one 24GB GPU becomes a downloadable weight, so local pipelines do not depend on API-only options; for teams under $1M revenue, the weight licence leaves a commercial path open.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The Rapidata result is a leaderboard figure, not reproduced here; the gated terms and the under-$1M commercial clause follow the repository licence text. Memory figures are the model card’s references; real usage varies with resolution and batch size.</p></div>
+    <p class="u26-src">Sources：<a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev" rel="noopener" target="_blank">Official Hugging Face repository</a></p>
+  </article><article class="u26-card" id="nano-banana-3">
+    <div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Image model / editing</span></div>
+    <h2>Nano Banana 3: edit one object in place, with layers, transparency and 8K</h2>
+    <p class="u26-p">Google introduced Nano Banana 3 on 8 December as its most precise image model yet: a tap, doodle or prompt isolates a single object and edits it alone; a flat image splits into background, object and text layers with hidden parts filled in; colors can be set by hex code, text restyled by font name, and backgrounds exported transparent. The API and Google Flow also output SVG, turning static layers into live editable text and scene-aware effects. Native 1K/2K output upscales to 4K/8K.</p>
+    <dl class="u26-dl"><dt>Editing</dt><dd>Tap/doodle/prompt object isolation; flat image split into background, object and text layers with occlusion filled; hex recolor, font restyle, transparent backgrounds</dd><dt>Output</dt><dd>Native 1K/2K, upscaling to 4K/8K; API and Flow support live SVG text, adaptive shadows and reflections</dd><dt>Consistency</dt><dd>Multi-turn edits keep the composition; characters and products stay consistent across scenes; reference images unify brand style</dd><dt>Availability</dt><dd>Gemini app, Google Search, AI Studio, Flow, paid Gemini API tier; rolling out in Adobe, Figma Weave, Comfy, Unreal Engine and more</dd><dt>Provenance</dt><dd>Generated and edited images carry a SynthID watermark and C2PA Content Credentials, checkable in the Gemini app, Search and SynthID Detector</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>The race in image models is shifting from one pretty picture to precise edits: isolation, layers and live text bring poster, sticker and brand work — the kind that takes many rounds — inside the model, removing a layer of external cutouts and rework. For product and brand teams, transparent backgrounds plus hex-level recolor are pipeline-ready capabilities.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>"Most precise" is Google’s own framing; no blind test here. The quoted "true 8K in about a minute" (Comfy) and "30% faster 4K renders" (Pixelcut) are partner claims, not Google benchmarks. Features vary by product (SVG output is API/Flow only); subscription tiers and API pricing follow the official pages.</p></div>
+    <p class="u26-src">Sources：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" rel="noopener" target="_blank">Google official blog</a></p>
+  </article><article class="u26-card" id="vlx-decide">
     <div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Open weights / on-device decision</span></div>
     <h2>OmAI VLX-Decide: score candidates in one forward pass, 97 ms on-device decisions</h2>
     <p class="u26-p">OmAI released and open-sourced VLX-Decide in 27B and 2B sizes on 8 December. Instead of generating answers token by token, it scores all candidates in one forward pass and returns the best one. The company reports median end-to-end latency falling from over 2,000 ms to 97 ms, targeting robot trajectories, GUI controls and tool calls.</p>
